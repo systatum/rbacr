@@ -110,8 +110,9 @@ SUPER_ADMIN_ROLE = role(
 
 Available tiers (in order of authority):
 - `Rbacr::Tier::DIRECTOR` (highest)
-- `Rbacr::Tier::MANAGER` 
+- `Rbacr::Tier::MANAGER`
 - `Rbacr::Tier::WORKER` (default)
+- `Rbacr::Tier::CLIENT` (lowest, for end users such as students and parents)
 
 ## Usage Examples
 
@@ -184,22 +185,26 @@ Authorizer.require_role!(Authorizer::FINANCE_ROLE, user.roles)
 director_roles = Authorizer.find_roles_by_tier(Rbacr::Tier::DIRECTOR)
 manager_roles = Authorizer.find_roles_by_tier(Rbacr::Tier::MANAGER)
 worker_roles = Authorizer.find_roles_by_tier(Rbacr::Tier::WORKER)
+client_roles = Authorizer.find_roles_by_tier(Rbacr::Tier::CLIENT)
 
 # Convenience methods
 Authorizer.director_roles  # Returns all director-tier roles
-Authorizer.manager_roles   # Returns all manager-tier roles  
+Authorizer.manager_roles   # Returns all manager-tier roles
 Authorizer.worker_roles    # Returns all worker-tier roles
+Authorizer.client_roles    # Returns all client-tier roles
 
 # Check tier properties on roles
 role = Authorizer.role_of(:super_admin)
 role.director?    # true
 role.manager?     # false
 role.worker?      # false
+role.client?      # false
 role.managerial?  # true (director? || manager?)
 
 # Tier comparisons
 Rbacr::Tier::DIRECTOR > Rbacr::Tier::MANAGER  # true
 Rbacr::Tier::MANAGER >= Rbacr::Tier::WORKER   # true
+Rbacr::Tier::WORKER >= Rbacr::Tier::CLIENT    # true
 ```
 
 ## Error Handling

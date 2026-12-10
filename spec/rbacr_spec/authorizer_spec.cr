@@ -134,10 +134,12 @@ describe Rbacr::Authorizer do
         Authorizer.find_roles_by_tier(Rbacr::Tier::DIRECTOR).should eq([] of Rbacr::Role)
         Authorizer.find_roles_by_tier(Rbacr::Tier::MANAGER).should eq([] of Rbacr::Role)
         Authorizer.find_roles_by_tier(Rbacr::Tier::WORKER).should eq([] of Rbacr::Role)
+        Authorizer.find_roles_by_tier(Rbacr::Tier::CLIENT).should eq([] of Rbacr::Role)
 
         Authorizer.director_roles.should eq([] of Rbacr::Role)
         Authorizer.manager_roles.should eq([] of Rbacr::Role)
         Authorizer.worker_roles.should eq([] of Rbacr::Role)
+        Authorizer.client_roles.should eq([] of Rbacr::Role)
       ensure
         original_roles.each { |k, v| Authorizer::ROLE_MAP[k] = v }
       end
@@ -173,6 +175,16 @@ describe Rbacr::Authorizer do
       worker_roles.should contain(Authorizer::CHAT_ROLE)
       worker_roles.all?(&.worker?).should be_true
       worker_roles.none?(&.managerial?).should be_true
+    end
+  end
+
+  describe "#client_roles" do
+    it "returns all client tier roles" do
+      client_roles = Authorizer.client_roles
+      client_roles.size.should eq(1)
+      client_roles.should contain(Authorizer::CLIENT_ROLE)
+      client_roles.all?(&.client?).should be_true
+      client_roles.none?(&.managerial?).should be_true
     end
   end
 end

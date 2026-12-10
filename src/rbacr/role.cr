@@ -39,6 +39,10 @@ class Rbacr::Role
     @tier.worker?
   end
 
+  def client? : Bool
+    @tier.client?
+  end
+
   def managerial? : Bool
     @tier.managerial?
   end

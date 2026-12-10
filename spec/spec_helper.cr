@@ -62,5 +62,6 @@ class Authorizer
     [CAN_CREATE_BILLING],
     Rbacr::Tier::MANAGER
   )
-  CHAT_ROLE = role(:chat_user, [CAN_CHAT_CHATGPT, CAN_BROWSE_PICTURES])
+  CHAT_ROLE   = role(:chat_user, [CAN_CHAT_CHATGPT, CAN_BROWSE_PICTURES])
+  CLIENT_ROLE = role(:client_user, [CAN_BROWSE_PICTURES], Rbacr::Tier::CLIENT)
 end

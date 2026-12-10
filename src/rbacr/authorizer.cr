@@ -121,4 +121,8 @@ module Rbacr::Authorizer
   def worker_roles : Array(Rbacr::Role)
     find_roles_by_tier(Rbacr::Tier::WORKER)
   end
+
+  def client_roles : Array(Rbacr::Role)
+    find_roles_by_tier(Rbacr::Tier::CLIENT)
+  end
 end
