@@ -109,9 +109,10 @@ SUPER_ADMIN_ROLE = role(
 ```
 
 Available tiers (in order of authority):
-- `Rbacr::Tier::DIRECTOR` (highest)
-- `Rbacr::Tier::MANAGER` 
-- `Rbacr::Tier::WORKER` (default)
+- `Rbacr::Tier::DIRECTOR` (highest, like owners)
+- `Rbacr::Tier::MANAGER` (like overseers)
+- `Rbacr::Tier::WORKER` (default, like teachers)
+- `Rbacr::Tier::CLIENT` (end users considered quite external, like students)
 
 ## Usage Examples
 
@@ -145,14 +146,14 @@ super_admin.has_privilege?(CREATE, Candidate.new)     # Works with instances
 ```crystal
 class User
   property roles : Array(String)
-  
+
   def initialize(@roles : Array(String))
   end
 end
 
 class SingleRoleUser
   property role : String
-  
+
   def initialize(@role : String)
   end
 end
@@ -184,22 +185,26 @@ Authorizer.require_role!(Authorizer::FINANCE_ROLE, user.roles)
 director_roles = Authorizer.find_roles_by_tier(Rbacr::Tier::DIRECTOR)
 manager_roles = Authorizer.find_roles_by_tier(Rbacr::Tier::MANAGER)
 worker_roles = Authorizer.find_roles_by_tier(Rbacr::Tier::WORKER)
+client_roles = Authorizer.find_roles_by_tier(Rbacr::Tier::CLIENT)
 
 # Convenience methods
 Authorizer.director_roles  # Returns all director-tier roles
-Authorizer.manager_roles   # Returns all manager-tier roles  
+Authorizer.manager_roles   # Returns all manager-tier roles
 Authorizer.worker_roles    # Returns all worker-tier roles
+Authorizer.client_roles    # Returns all client-tier roles
 
 # Check tier properties on roles
 role = Authorizer.role_of(:super_admin)
 role.director?    # true
 role.manager?     # false
 role.worker?      # false
+role.client?      # false
 role.managerial?  # true (director? || manager?)
 
 # Tier comparisons
 Rbacr::Tier::DIRECTOR > Rbacr::Tier::MANAGER  # true
 Rbacr::Tier::MANAGER >= Rbacr::Tier::WORKER   # true
+Rbacr::Tier::WORKER >= Rbacr::Tier::CLIENT    # true
 ```
 
 ## Error Handling
@@ -212,7 +217,7 @@ Rbacr::Error
 
 # Specific exceptions (inherit from Rbacr::Error)
 Rbacr::UnknownRoleError       # Role not found
-Rbacr::UnknownPrivilegeError  # Privilege not found  
+Rbacr::UnknownPrivilegeError  # Privilege not found
 Rbacr::AuthorizationError     # Permission denied
 Rbacr::DuplicatePrivilegeError # Privilege already registered with same ID
 ```

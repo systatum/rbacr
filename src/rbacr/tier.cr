@@ -2,6 +2,7 @@ enum Rbacr::Tier
   DIRECTOR = 1
   MANAGER  = 2
   WORKER   = 3
+  CLIENT   = 4
 
   def director? : Bool
     self == DIRECTOR
@@ -13,6 +14,10 @@ enum Rbacr::Tier
 
   def worker? : Bool
     self == WORKER
+  end
+
+  def client? : Bool
+    self == CLIENT
   end
 
   def managerial? : Bool
