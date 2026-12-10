@@ -109,10 +109,10 @@ SUPER_ADMIN_ROLE = role(
 ```
 
 Available tiers (in order of authority):
-- `Rbacr::Tier::DIRECTOR` (highest)
-- `Rbacr::Tier::MANAGER`
-- `Rbacr::Tier::WORKER` (default)
-- `Rbacr::Tier::CLIENT` (lowest, for end users such as students and parents)
+- `Rbacr::Tier::DIRECTOR` (highest, like owners)
+- `Rbacr::Tier::MANAGER` (like overseers)
+- `Rbacr::Tier::WORKER` (default, like teachers)
+- `Rbacr::Tier::CLIENT` (end users considered quite external, like students)
 
 ## Usage Examples
 
@@ -146,14 +146,14 @@ super_admin.has_privilege?(CREATE, Candidate.new)     # Works with instances
 ```crystal
 class User
   property roles : Array(String)
-  
+
   def initialize(@roles : Array(String))
   end
 end
 
 class SingleRoleUser
   property role : String
-  
+
   def initialize(@role : String)
   end
 end
@@ -217,7 +217,7 @@ Rbacr::Error
 
 # Specific exceptions (inherit from Rbacr::Error)
 Rbacr::UnknownRoleError       # Role not found
-Rbacr::UnknownPrivilegeError  # Privilege not found  
+Rbacr::UnknownPrivilegeError  # Privilege not found
 Rbacr::AuthorizationError     # Permission denied
 Rbacr::DuplicatePrivilegeError # Privilege already registered with same ID
 ```
